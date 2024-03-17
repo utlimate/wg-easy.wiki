@@ -6,6 +6,7 @@ sysctl -p
 git clone https://github.com/utlimate/wg-easy
 cd wg-easy
 cd /src
+sudo chmod +x wgsh/*.sh
 npm ci --omit=dev
 sudo cp -r node_modules /node_modules
 ufw allow 51821/tcp # (webui) Only for users of the UFW firewall
@@ -24,6 +25,7 @@ cd wg-easy
 git pull
 rm -rf /node_modules
 cd /src
+sudo chmod +x wgsh/*.sh
 npm ci --omit=dev
 sudo cp -r node_modules /node_modules
 sudo systemctl daemon-reload
