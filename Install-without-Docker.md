@@ -7,14 +7,14 @@ git clone https://github.com/utlimate/wg-easy
 cd wg-easy
 cd /src
 npm ci --omit=dev
-cp node_modules /node_modules
+sudo cp -r node_modules /node_modules
 ufw allow 51821/tcp # (webui) Only for users of the UFW firewall
 ufw allow 51820/udp # (wireguard listening port) Only for users of the UFW firewall
 cd -
 curl -Lo /etc/systemd/system/wg-easy.service https://raw.githubusercontent.com/utlimate/wg-easy/master/wg-easy.service
 nano /etc/systemd/system/wg-easy.service # Replace everything that is marked as 'REPLACEME' and tweak it to your liking
-systemctl daemon-reload
-systemctl enable --now wg-easy.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now wg-easy.service
 </pre>
 
 To upgrade do the following
@@ -25,7 +25,7 @@ git pull
 rm -rf /node_modules
 cd /src
 npm ci --omit=dev
-sudo cp node_modules /node_modules
+sudo cp -r node_modules /node_modules
 sudo systemctl daemon-reload
 sudo systemctl restart wg-easy.service
 </pre>
