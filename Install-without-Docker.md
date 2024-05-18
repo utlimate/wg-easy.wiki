@@ -23,8 +23,8 @@ To upgrade do the following
 git clone https://github.com/utlimate/wg-easy # do this if you dont have the repository cloned aldready
 cd wg-easy
 git pull
-rm -rf /node_modules
 cd /src
+sudo rm -rf /node_modules
 sudo chmod +x wgsh/*.sh
 npm ci --omit=dev
 sudo cp -r node_modules /node_modules
